@@ -1,90 +1,55 @@
-# CSE 220: Signals and Linear Systems
+# CSE 220 `Signals and Linear Systems`
 
-This repository contains implementation code and specifications for **CSE 220: Signals and Linear Systems** coursework. It covers fundamental concepts of continuous and discrete-time signal processing, system properties, and transformations using Python.
+This repository contains the assignments completed as part of the CSE 220 (Signals and Linear Systems Sessional) course.
 
----
+<br>
 
-## 📁 Repository Structure
+<div align="center">
+  <img src="https://img.shields.io/badge/Python-3.8+-blue.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python Version"/>
+  <img src="https://img.shields.io/badge/Libraries-NumPy%20%7C%20Matplotlib%20%7C%20SciPy-brightgreen.svg?style=for-the-badge" alt="Libraries Used"/>
+</div>
 
-```directory
-.
-├── .gitignore
-├── README.md
-├── Offline Specification/
-│   ├── CSE220_offline_1.pdf      # Spec: Convolution (LTI Systems)
-│   ├── Offline_2.pdf             # Spec: Fourier Series
-│   ├── Offline_3.pdf             # Spec: Fourier Transform (Signal Denoising)
-│   └── offline_4.pdf             # Spec: DFT & FFT
-├── Offline-1 (Convolution)/
-│   ├── Continuous_Signal.py      # LTI Continuous convolution & decomposition
-│   └── Discrete_Signal.py        # LTI Discrete convolution & impulse responses
-├── Offline-2 (Fourier Series)/
-│   └── 2105152.py                # Fourier Series expansion & waveform approximations
-├── Offline-3 (Fourier Transform)/
-│   ├── FT_basic.py               # Continuous FT & Inverse FT of standard functions
-│   ├── audio_processing.py       # Audio denoising via custom FT & IFT
-│   └── buzzjc.wav                # Original noisy audio file
-└── Offline-4 ( DFT & FFT)/
-    ├── Task_1.py                 # Cross-correlation based distance estimation
-    └── Task_2.py                 # Custom Radix-2 FFT/IFFT implementation & benchmarks
-```
+<hr>
 
----
+## Offline-1
+**🔄 Convolution & LTI Systems**
+- [Problem Specification](./Offline%20Specification/CSE220_offline_1.pdf)
+- [Continuous Signal](./Offline-1%20(Convolution)/Continuous_Signal.py) | `Impulse Decomposition & Continuous Convolution`
+- [Discrete Signal](./Offline-1%20(Convolution)/Discrete_Signal.py) | `Discrete Convolution & LTI Properties`
 
-## 🛠️ Prerequisites & Setup
+<hr>
 
-Ensure you have Python 3.8+ installed. You can install all required dependencies (NumPy, Matplotlib, SciPy) by running:
+## Offline-2
+**📈 Fourier Series**
+- [Problem Specification](./Offline%20Specification/Offline_2.pdf)
+- [Fourier Series Approximation](./Offline-2%20(Fourier%20Series)/2105152.py) | `Periodic Waveforms Approximation (Trapezoidal Rule)`
 
+<hr>
+
+## Offline-3
+**🔊 Fourier Transform**
+- [Problem Specification](./Offline%20Specification/Offline_3.pdf)
+- [FT Basics](./Offline-3%20(Fourier%20Transform)/FT_basic.py) | `Continuous Fourier Transform & Inverse FT`
+- [Audio Processing](./Offline-3%20(Fourier%20Transform)/audio_processing.py) | `Audio Signal Denoising & Filtering`
+
+<hr>
+
+## Offline-4
+**⚡ DFT & FFT**
+- [Problem Specification](./Offline%20Specification/offline_4.pdf)
+- [Task 1](./Offline-4%20(%20DFT%20%26%20FFT)/Task_1.py) | `Cross-Correlation & Distance Estimation`
+- [Task 2](./Offline-4%20(%20DFT%20%26%20FFT)/Task_2.py) | `Radix-2 FFT/IFFT & Execution Benchmarks`
+
+<hr>
+
+## 🛠️ Setup & Running
+
+Install dependencies:
 ```bash
 pip install numpy matplotlib scipy
 ```
 
----
-
-## 📘 Topics & Implementations
-
-### 1. Convolution and LTI Systems (`Offline-1`)
-*   **Continuous-Time Convolution:** Focuses on approximating LTI continuous-time system outputs using impulse decomposition (splitting signals into narrow rectangles scaled by $\Delta$ and summing their shifted impulse responses).
-*   **Discrete-Time Convolution:** Explores convolution sum evaluation, system properties, and visualizing step and impulse responses.
-*   **Visualization:** Compares numerical approximations against theoretical analytical responses as $\Delta \to 0$.
-
-### 2. Fourier Series Expansion (`Offline-2`)
-*   **Harmonic Approximation:** Computes Fourier coefficients ($a_0$, $a_n$, $b_n$) using the Trapezoidal rule for numerical integration.
-*   **Waveforms Supported:** Square, Sawtooth, Triangle, Sine, and Cosine waves.
-*   **Gibbs Phenomenon:** Visualizes how increasing the number of terms ($N$) improves the reconstruction quality of discontinuous functions.
-
-### 3. Continuous Fourier Transform (`Offline-3`)
-*   **Custom FT & IFT:** Integrates analytical functions (Rectangular, Parabolic, Triangular, Sawtooth) in frequency and time domains using custom numerical trapezoidal integration.
-*   **Audio Processing (Denoising):** 
-    *   Loads a noisy `.wav` file (`buzzjc.wav`).
-    *   Transforms it to the frequency domain using custom FT.
-    *   Filters out noise by removing low-amplitude frequency components (using percentile-based thresholding).
-    *   Reconstructs the denoised signal using Inverse Fourier Transform (IFT) and saves it as `denoised_audio.wav`.
-
-### 4. Discrete & Fast Fourier Transforms (`Offline-4`)
-*   **Task 1: Time Delay & Distance Estimation:**
-    *   Generates a original signal and copies it with noise and a random phase/sample shift at a second station.
-    *   Computes the custom DFT of both signals.
-    *   Applies cross-correlation in the frequency domain ($X(\omega) \cdot Y^*(\omega)$) and takes the Inverse DFT (IDFT) to find the exact sample lag.
-    *   Estimates the distance between the two stations using wave velocity.
-*   **Task 2: Radix-2 Cooley-Tukey FFT:**
-    *   Implements recursive divide-and-conquer $O(N \log N)$ FFT and IFFT (using conjugate symmetry).
-    *   Runs performance comparisons (execution time) against the $O(N^2)$ direct DFT and IDFT across powers of 2.
-
----
-
-## 🚀 Running the Scripts
-
-Navigate into any assignment directory and run the corresponding script:
-
+Run any script:
 ```bash
-# Example: Running the DFT & FFT performance benchmark
-cd "Offline-4 ( DFT & FFT)"
-python Task_2.py
+python "./Offline-4 ( DFT & FFT)/Task_2.py"
 ```
-
----
-
-## 🔒 License & Academic Integrity
-
-This project is intended solely for educational purposes as part of the CSE 220 curriculum. If you are a student currently enrolled in the course, please refer to your university's honor code and academic integrity guidelines before referring to or copying these implementations.
