@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Project-specific generated outputs
+**/continuous_folder/
+**/discrete_plots/
+**/denoised_audio.wav
+*.png
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
